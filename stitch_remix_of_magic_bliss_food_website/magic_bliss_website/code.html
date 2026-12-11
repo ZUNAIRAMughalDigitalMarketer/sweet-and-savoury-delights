@@ -1,0 +1,749 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Bliss — Good Food. Good Mood.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB785',
+        'on-primary': '#301400',
+        'primary-container': '#E87A14',
+        'on-primary-container': '#170B04',
+        'secondary': '#FBB88A',
+        'on-secondary': '#301400',
+        'secondary-container': '#693B17',
+        'on-secondary-container': '#FFEDE4',
+        'background': '#120904',
+        'on-background': '#F9DDCD',
+        'surface': '#1D1008',
+        'surface-dim': '#120904',
+        'surface-bright': '#47362B',
+        'surface-container-lowest': '#0D0603',
+        'surface-container-low': '#26180F',
+        'surface-container': '#2B1C13',
+        'surface-container-high': '#36271C',
+        'surface-container-highest': '#423126',
+        'on-surface': '#F9DDCD',
+        'on-surface-variant': '#DDC1B0',
+        'outline': '#A58C7C',
+        'outline-variant': '#564336',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Faustina"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Faustina:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.55s cubic-bezier(0.2, 0, 0, 1) both;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 border-b border-outline-variant bg-surface-container-lowest/95">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 md:px-8">
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="flex h-10 w-10 items-center justify-center rounded-md border border-primary bg-surface-container text-primary font-headline text-title-lg transition-transform duration-state-change ease-state-change group-hover:scale-105">
+            MB
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-on-surface leading-none" data-design-text-token="title-lg">Magic Bliss</span>
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Good Food. Good Mood.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="#home" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">Home</a>
+          <a href="#menu" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">Our Menu</a>
+          <a href="#about" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">About Us</a>
+          <a href="#order" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">Order</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-primary" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I would like to place an order." data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-2 rounded-full bg-primary-container px-5 py-2.5 text-on-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Order on WhatsApp</span>
+          </a>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface-container text-on-surface transition-colors duration-state-change hover:border-primary hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" id="mobile-menu-icon" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-menu" class="hidden md:hidden border-t border-outline-variant bg-surface-container-low px-4 py-4" aria-label="Mobile Navigation">
+        <div class="flex flex-col gap-3">
+          <a href="#home" class="mobile-nav-link rounded-md px-3 py-2 font-label text-label-lg text-on-surface hover:bg-surface-container-high hover:text-primary">Home</a>
+          <a href="#menu" class="mobile-nav-link rounded-md px-3 py-2 font-label text-label-lg text-on-surface hover:bg-surface-container-high hover:text-primary">Our Menu</a>
+          <a href="#about" class="mobile-nav-link rounded-md px-3 py-2 font-label text-label-lg text-on-surface hover:bg-surface-container-high hover:text-primary">About Us</a>
+          <a href="#order" class="mobile-nav-link rounded-md px-3 py-2 font-label text-label-lg text-on-surface hover:bg-surface-container-high hover:text-primary">Order</a>
+          <a href="#contact" class="mobile-nav-link rounded-md px-3 py-2 font-label text-label-lg text-on-surface hover:bg-surface-container-high hover:text-primary">Contact</a>
+          <a href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I would like to place an order." class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary-container px-5 py-3 text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span>Order on WhatsApp</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section id="home" class="relative overflow-hidden bg-surface py-12 md:py-20">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 md:px-8 lg:grid-cols-12 lg:gap-12">
+
+          <div class="flex flex-col items-start gap-6 lg:col-span-6 animate-fade-up">
+            <span class="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container px-4 py-1.5 font-label text-label-sm text-primary" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+              Sweet and Savoury Delights
+            </span>
+
+            <div class="flex flex-col gap-3">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight text-balance">
+                MAGIC BLISS
+              </h1>
+              <p class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">
+                Good Food. Good Mood.
+              </p>
+            </div>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Freshly prepared savoury bakes, creamy pastas, baked lasagna, and layered sundae glasses crafted with care—available for fast, convenient delivery.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#menu" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary-container px-7 py-3.5 text-on-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Explore Our Menu</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <a href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I would like to place an order." data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full border border-outline bg-surface-container px-7 py-3.5 text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Order on WhatsApp</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6 pt-4 border-t border-outline-variant w-full">
+              <div class="flex items-center gap-2 text-on-surface-variant">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">local_shipping</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Delivery Service Available</span>
+              </div>
+              <div class="flex items-center gap-2 text-on-surface-variant">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">skillet</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Prepared Fresh to Order</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Food Photography Showcase (Real Uploaded Photos) -->
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div class="col-span-2 sm:col-span-1 overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest">
+              <div class="aspect-[4/5] w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-WZASu1fL91of1jbAEV5_Nn2_0eLVEB-9bc8lnkwp2Q2-w2XbBwHck9mSwCvs1ZwGKDDErGeh2xLTqJz4PdiA3T0g4mSYbwsQh9BTcyt2NU-KfkPHD_0ACULxNli1anHXLk-eVOKxqLc6hFVC8-be41J0MdyPJdEZa5ADhEQL7ueGxS_JE0C1leX4EU0Lw0dKiwUlR50DZRvZddbgiIQmrpdhLL0qdMQrUdhN8P5gQqgxZE6LErmVN8w6" alt="Magic Bliss Lasagna" class="h-full w-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+              </div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 grid grid-cols-1 gap-4">
+              <div class="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest">
+                <div class="aspect-[4/3] w-full overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1ClFA5_za_L0OW897y57iMrA2DdlSCydolQwoXdzgY91UMplYiu9j5pl8DDBoebpMizlirDO7_mS3VH-Hsu8hc4pGFzR6tawVyQH4rOAovtbCWuM_YCEEQqyR7-M5nNtO05xv_AOTIE5kXQoUl_lGScQIPUnlqrkCht7eNmrLCU7ptV0fXqNllEMJHd3vXgqnA_ayHuStvmzhkU7pfSiIyGKeAx4ZPRt5zACtnXKx09cn8pBfr9HBA15q" alt="Magic Bliss White Sauce Pasta" class="h-full w-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+                </div>
+              </div>
+              <div class="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest">
+                <div class="aspect-[4/3] w-full overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAis602tBWv6HnfScROt_qnSfJi0VwuX0VZZsDMR23nbvKA7axd45iGxqyJ7SvDSVzTNstgZ3WovztRfdmvTIE56r9qSDX8kk4_-OPMO--vYslWq5qCSfXUUzfQykf0tj7gOntkxX7SPDVvrs2mSf-iQgBlijUaPe9tDuxYsAf_E18E9W2GfgHirtfke4YyJ39Trb_EYGZwogAf6lpis3_yL40evhO60IAvVNaRIiy6Y2Ggfli4d71bcRc" alt="Magic Bliss Sundae Glasses" class="h-full w-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. Our Menu Section -->
+      <section id="menu" class="bg-surface-container-lowest py-16 md:py-24 border-t border-outline-variant">
+        <div class="mx-auto max-w-7xl px-4 md:px-8">
+
+          <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-10">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">Sweet &amp; Savoury Selection</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                Our Menu
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Every dish is prepared fresh with quality ingredients. Tap any item to order directly on WhatsApp.
+              </p>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Menu Categories">
+              <button type="button" data-filter="all" class="menu-filter-btn rounded-full bg-primary-container px-4 py-2 font-label text-label-lg text-on-primary-container transition-colors duration-state-change">All Items</button>
+              <button type="button" data-filter="bakery" class="menu-filter-btn rounded-full border border-outline-variant bg-surface-container px-4 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary">Bakery &amp; Savoury</button>
+              <button type="button" data-filter="mains" class="menu-filter-btn rounded-full border border-outline-variant bg-surface-container px-4 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary">Pasta &amp; Mains</button>
+              <button type="button" data-filter="sweets" class="menu-filter-btn rounded-full border border-outline-variant bg-surface-container px-4 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary">Sweet Treats</button>
+            </div>
+          </div>
+
+          <!-- Menu Grid -->
+          <div id="menu-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+
+            <!-- 1. Pizza Muffins — Rs. 119 -->
+            <article data-category="bakery" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 hover:border-primary">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjHYzmUc56zJnY-nF1wT80QCLC33qX46BLk7U16OiuIonD-G5OONp9NqLsG0-yU3zqUfwpVh8Av7gM0XU8RbHybP37EjtJ6iGMUAUHXJ5bqR6ARSxHw1ZJ7vxq25gkxyPU5ANZ2CU-L59erkcfc-7GuVXTMBfBopvYrclD8C29iox1lWm9WX6Q_s4qW7gVT8Nkw7LxJ540ycGPU6BMjf3mJdsqfeOz-qotB1hk3QJQftcnKqv4bCvokEsA" alt="Pizza Muffins" class="h-full w-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+              </div>
+              <div class="flex flex-1 flex-col gap-3 p-5">
+                <header class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pizza Muffins</h3>
+                  <span class="font-label text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">Rs. 119</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant flex-1" data-design-text-token="body-md">
+                  Golden baked savoury muffins topped with melted cheese, olives, and pizza herbs.
+                </p>
+                <footer class="pt-2">
+                  <a href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I would like to order Pizza Muffins (Rs. 119)." class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary-container px-5 py-2.5 text-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">Order Now</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- 2. Chicken Bread — Rs. 300 -->
+            <article data-category="bakery" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 hover:border-primary">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBL_q_O0Z5n1OY89WsAP92mZ1GL37GhM5yfqJ2xoXSuSt4uNrRL1F8xj7lQB3KOp80kz2CPjvST59hCCaIhkQydspon-MEnawTGeJQdSDonGrZ2kfdtGemIC-1WHTBpPlFHPVU5SnAjKazsZplezUDJdFdJSLKBdQKE-dhA7I0boSMAOzcsPojNbIGhr7lcUUkj3m_nhz4zSMTL10ywJsfO7ThHlaSxnO3G_Bw8FSNAZ1ETXVa-xLJdKg0" alt="Chicken Bread" class="h-full w-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+              </div>
+              <div class="flex flex-1 flex-col gap-3 p-5">
+                <header class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Chicken Bread</h3>
+                  <span class="font-label text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">Rs. 300</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant flex-1" data-design-text-token="body-md">
+                  Soft, braided bakery loaf generously stuffed with seasoned chicken and sesame seeds.
+                </p>
+                <footer class="pt-2">
+                  <a href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I would like to order Chicken Bread (Rs. 300)." class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary-container px-5 py-2.5 text-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">Order Now</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- 3. Chicken Buns — Rs. 120 -->
+            <article data-category="bakery" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 hover:border-primary">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDppF9m90vrUUt4YB5fcaYWWdOAmmpXyCPttdIrps4L2VY15TABSNrmaxbIIIEYrkRIyk9D-FYNazcinu1cE1TXgkXY3AOguCOmOrSpM3tYVNlBzusrLO-sKpCAa4wNj925aPKh9RRAFqAv7tQi5_5bdgGSjUCnP3aOJ47ktmsoXLYDIztLGVSGyi-u5Dm67jTTXN5LG-E8758KHT3TS5_FuEXlPSkaeH7Kbqf2xy7XwrRgWcXeanYSyaZ2" alt="Chicken Buns" class="h-full w-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+              </div>
+              <div class="flex flex-1 flex-col gap-3 p-5">
+                <header class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Chicken Buns</h3>
+                  <span class="font-label text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">Rs. 120</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant flex-1" data-design-text-token="body-md">
+                  Fluffy, oven-fresh buns packed with flavourful spiced chicken filling and sesame topping.
+                </p>
+                <footer class="pt-2">
+                  <a href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I would like to order Chicken Buns (Rs. 120)." class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary-container px-5 py-2.5 text-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">Order Now</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- 4. Pizza Sandwich — Rs. 250 -->
+            <article data-category="bakery" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 hover:border-primary">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQXKw-GXJg_H7TZrrni5R-nRbSbmjDoHbqmwAQpCExVr_nYR52KHGd8m9ixdh9DKm_NkoJHgO1ZGq8bbdM-45k7CSR8rdR8AgQw5oR8GNByOxNpykhyXNcu1QlsXV9Hg_ipGMDh0Xso58CCNIaPyAaWnRV-j6_lJqJW0RU8xpnINmjiw6Lr9yAZkBRCI8XQ3SiZ61S0P2v_wrnS88NwFRXkco15UKePSO9zO90ywtPQsQfGOkbA7miGzND" alt="Pizza Sandwich" class="h-full w-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+              </div>
+              <div class="flex flex-1 flex-col gap-3 p-5">
+                <header class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pizza Sandwich</h3>
+                  <span class="font-label text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">Rs. 250</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant flex-1" data-design-text-token="body-md">
+                  Toasted layered sandwich loaded with savoury chicken, sweet corn, olives, and melted cheese.
+                </p>
+                <footer class="pt-2">
+                  <a href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I would like to order Pizza Sandwich (Rs. 250)." class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary-container px-5 py-2.5 text-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">Order Now</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- 5. Sundae Glasses — Rs. 250 -->
+            <article data-category="sweets" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 hover:border-primary">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAis602tBWv6HnfScROt_qnSfJi0VwuX0VZZsDMR23nbvKA7axd45iGxqyJ7SvDSVzTNstgZ3WovztRfdmvTIE56r9qSDX8kk4_-OPMO--vYslWq5qCSfXUUzfQykf0tj7gOntkxX7SPDVvrs2mSf-iQgBlijUaPe9tDuxYsAf_E18E9W2GfgHirtfke4YyJ39Trb_EYGZwogAf6lpis3_yL40evhO60IAvVNaRIiy6Y2Ggfli4d71bcRc" alt="Sundae Glasses" class="h-full w-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+              </div>
+              <div class="flex flex-1 flex-col gap-3 p-5">
+                <header class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Sundae Glasses</h3>
+                  <span class="font-label text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">Rs. 250</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Chilled, layered dessert cups crafted in four distinct flavours. Select a flavour to order:
+                </p>
+                <div class="flex flex-wrap gap-1.5 flex-1 items-start content-start" aria-label="Sundae Flavours">
+                  <button type="button" data-sundae-flavour="Oreo Crunch" class="sundae-flavour-btn rounded-full border border-primary bg-primary-container px-2.5 py-1 font-label text-label-sm text-on-primary-container transition-colors">Oreo Crunch</button>
+                  <button type="button" data-sundae-flavour="Chocolate Delight" class="sundae-flavour-btn rounded-full border border-outline-variant bg-surface-container-high px-2.5 py-1 font-label text-label-sm text-on-surface-variant transition-colors hover:border-primary hover:text-primary">Chocolate Delight</button>
+                  <button type="button" data-sundae-flavour="Pineapple" class="sundae-flavour-btn rounded-full border border-outline-variant bg-surface-container-high px-2.5 py-1 font-label text-label-sm text-on-surface-variant transition-colors hover:border-primary hover:text-primary">Pineapple</button>
+                  <button type="button" data-sundae-flavour="Coffee" class="sundae-flavour-btn rounded-full border border-outline-variant bg-surface-container-high px-2.5 py-1 font-label text-label-sm text-on-surface-variant transition-colors hover:border-primary hover:text-primary">Coffee</button>
+                </div>
+                <footer class="pt-2">
+                  <a id="sundae-order-btn" href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I would like to order Sundae Glasses — Oreo Crunch (Rs. 250)." class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary-container px-5 py-2.5 text-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">Order Now</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- 6. Lasagna — Rs. 600 -->
+            <article data-category="mains" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 hover:border-primary">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-WZASu1fL91of1jbAEV5_Nn2_0eLVEB-9bc8lnkwp2Q2-w2XbBwHck9mSwCvs1ZwGKDDErGeh2xLTqJz4PdiA3T0g4mSYbwsQh9BTcyt2NU-KfkPHD_0ACULxNli1anHXLk-eVOKxqLc6hFVC8-be41J0MdyPJdEZa5ADhEQL7ueGxS_JE0C1leX4EU0Lw0dKiwUlR50DZRvZddbgiIQmrpdhLL0qdMQrUdhN8P5gQqgxZE6LErmVN8w6" alt="Lasagna" class="h-full w-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+              </div>
+              <div class="flex flex-1 flex-col gap-3 p-5">
+                <header class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Lasagna</h3>
+                  <span class="font-label text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">Rs. 600</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant flex-1" data-design-text-token="body-md">
+                  Rich baked pasta sheets layered with hearty spiced meat sauce, creamy béchamel, and melted cheese.
+                </p>
+                <footer class="pt-2">
+                  <a href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I would like to order Lasagna (Rs. 600)." class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary-container px-5 py-2.5 text-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">Order Now</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- 7. Chicken Spaghetti — Rs. 500 -->
+            <article data-category="mains" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 hover:border-primary">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO_b-mr-aHU5dAt420AU8hCZeJuLIu4xPtqPMeQNyEeon20l-jIaH2nf4smvMc0ubOruJLQ-05uzOOm6l8W5-M3SNe6U0IxU7HibyxTEYzVhGOBdXtkojxvUNV4MgoUjNNFE77Q7JgGPyaguTlKjbG1u_pZ0ZqRyfJcf_M-FZfdEo2Ri8u05y72Lsq4OpgsfUCzq_LKqvN27Sxc-RIsia6p6fKeI7FNkhll1IlcPIhGdM_sxvZmGwcAKC-" alt="Chicken Spaghetti" class="h-full w-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+              </div>
+              <div class="flex flex-1 flex-col gap-3 p-5">
+                <header class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Chicken Spaghetti</h3>
+                  <span class="font-label text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">Rs. 500</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant flex-1" data-design-text-token="body-md">
+                  Tender stir-fried chicken tossed with spaghetti, crisp bell peppers, carrots, and savoury spices.
+                </p>
+                <footer class="pt-2">
+                  <a href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I would like to order Chicken Spaghetti (Rs. 500)." class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary-container px-5 py-2.5 text-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">Order Now</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- 8. White Sauce Pasta — Rs. 500 -->
+            <article data-category="mains" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="menu-card flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface-container transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-1 hover:border-primary">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1ClFA5_za_L0OW897y57iMrA2DdlSCydolQwoXdzgY91UMplYiu9j5pl8DDBoebpMizlirDO7_mS3VH-Hsu8hc4pGFzR6tawVyQH4rOAovtbCWuM_YCEEQqyR7-M5nNtO05xv_AOTIE5kXQoUl_lGScQIPUnlqrkCht7eNmrLCU7ptV0fXqNllEMJHd3vXgqnA_ayHuStvmzhkU7pfSiIyGKeAx4ZPRt5zACtnXKx09cn8pBfr9HBA15q" alt="White Sauce Pasta" class="h-full w-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+              </div>
+              <div class="flex flex-1 flex-col gap-3 p-5">
+                <header class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">White Sauce Pasta</h3>
+                  <span class="font-label text-title-md text-primary tabular-nums shrink-0" data-design-text-token="title-md">Rs. 500</span>
+                </header>
+                <p class="font-body text-body-md text-on-surface-variant flex-1" data-design-text-token="body-md">
+                  Penne pasta folded in velvety white cream sauce with sweet corn, herbs, and cracked black pepper.
+                </p>
+                <footer class="pt-2">
+                  <a href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I would like to order White Sauce Pasta (Rs. 500)." class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary-container px-5 py-2.5 text-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-lg">Order Now</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. About Us Section -->
+      <section id="about" class="bg-surface py-16 md:py-24 border-t border-outline-variant">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 md:px-8 lg:grid-cols-12 lg:gap-12">
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+              <div class="aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBL_q_O0Z5n1OY89WsAP92mZ1GL37GhM5yfqJ2xoXSuSt4uNrRL1F8xj7lQB3KOp80kz2CPjvST59hCCaIhkQydspon-MEnawTGeJQdSDonGrZ2kfdtGemIC-1WHTBpPlFHPVU5SnAjKazsZplezUDJdFdJSLKBdQKE-dhA7I0boSMAOzcsPojNbIGhr7lcUUkj3m_nhz4zSMTL10ywJsfO7ThHlaSxnO3G_Bw8FSNAZ1ETXVa-xLJdKg0" alt="Freshly baked Chicken Bread" class="h-full w-full object-cover object-center">
+              </div>
+            </div>
+            <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">
+              <div class="aspect-square w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDppF9m90vrUUt4YB5fcaYWWdOAmmpXyCPttdIrps4L2VY15TABSNrmaxbIIIEYrkRIyk9D-FYNazcinu1cE1TXgkXY3AOguCOmOrSpM3tYVNlBzusrLO-sKpCAa4wNj925aPKh9RRAFqAv7tQi5_5bdgGSjUCnP3aOJ47ktmsoXLYDIztLGVSGyi-u5Dm67jTTXN5LG-E8758KHT3TS5_FuEXlPSkaeH7Kbqf2xy7XwrRgWcXeanYSyaZ2" alt="Warm Chicken Buns" class="h-full w-full object-cover object-center">
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <span class="font-label text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">About Magic Bliss</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Sweet and Savoury Delights, Prepared with Care
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              At Magic Bliss, every dish begins with fresh ingredients, thoughtful seasoning, and genuine care. From warm, stuffed Chicken Bread and cheesy Pizza Muffins to comforting bowls of White Sauce Pasta, Chicken Spaghetti, and layered Sundae Glasses, our kitchen brings together sweet and savoury favourites designed to brighten your day.
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              We focus on honest flavours, generous portions, and reliable quality—because we believe great food creates a great mood.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. Ordering Section -->
+      <section id="order" class="bg-surface-container-lowest py-16 md:py-24 border-t border-outline-variant">
+        <div class="mx-auto max-w-4xl px-4 md:px-8">
+          <div class="rounded-xl border border-outline-variant bg-surface-container p-6 md:p-10 flex flex-col gap-8">
+
+            <div class="flex flex-col gap-3 text-center items-center">
+              <span class="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-high px-4 py-1.5 font-label text-label-sm text-primary" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+                Delivery Service Available
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+                Order on WhatsApp
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Pick your favourite dish below and send your order directly to our WhatsApp business number for quick confirmation and delivery.
+              </p>
+            </div>
+
+            <!-- Interactive Quick Order Builder -->
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div class="md:col-span-2 flex flex-col gap-2">
+                <label for="order-item-select" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Choose Item</label>
+                <select id="order-item-select" class="w-full rounded-md border border-outline-variant bg-surface-container-low px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+                  <option value="Pizza Muffins (Rs. 119)">Pizza Muffins — Rs. 119</option>
+                  <option value="Chicken Bread (Rs. 300)">Chicken Bread — Rs. 300</option>
+                  <option value="Chicken Buns (Rs. 120)">Chicken Buns — Rs. 120</option>
+                  <option value="Pizza Sandwich (Rs. 250)">Pizza Sandwich — Rs. 250</option>
+                  <option value="Sundae Glasses - Oreo Crunch (Rs. 250)">Sundae Glasses: Oreo Crunch — Rs. 250</option>
+                  <option value="Sundae Glasses - Chocolate Delight (Rs. 250)">Sundae Glasses: Chocolate Delight — Rs. 250</option>
+                  <option value="Sundae Glasses - Pineapple (Rs. 250)">Sundae Glasses: Pineapple — Rs. 250</option>
+                  <option value="Sundae Glasses - Coffee (Rs. 250)">Sundae Glasses: Coffee — Rs. 250</option>
+                  <option value="Lasagna (Rs. 600)">Lasagna — Rs. 600</option>
+                  <option value="Chicken Spaghetti (Rs. 500)">Chicken Spaghetti — Rs. 500</option>
+                  <option value="White Sauce Pasta (Rs. 500)">White Sauce Pasta — Rs. 500</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <label for="order-qty-input" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Quantity</label>
+                <input id="order-qty-input" type="number" min="1" max="50" value="1" class="w-full rounded-md border border-outline-variant bg-surface-container-low px-4 py-3 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-3">
+              <a id="custom-whatsapp-order-btn" href="#" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary-container px-8 py-4 text-on-primary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Order on WhatsApp</span>
+              </a>
+              <p class="font-label text-label-sm text-outline" data-design-text-token="label-sm">
+                WhatsApp Business Number Placeholder: +92 300 0000000 (update in site settings)
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Contact Section -->
+      <section id="contact" class="bg-surface py-16 md:py-24 border-t border-outline-variant">
+        <div class="mx-auto max-w-7xl px-4 md:px-8">
+
+          <div class="flex flex-col gap-2 mb-10">
+            <span class="font-label text-label-sm uppercase tracking-wider text-primary" data-design-text-token="label-sm">Get in Touch</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">
+              Contact Magic Bliss
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Reach out for orders, delivery inquiries, or follow our kitchen updates on social media.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
+
+            <!-- WhatsApp Number Placeholder -->
+            <a href="#order" data-whatsapp-link data-whatsapp-message="Hello Magic Bliss! I have a question." data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex h-full items-start gap-4 rounded-lg border border-outline-variant bg-surface-container p-5 transition-colors duration-state-change hover:border-primary hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">chat</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">WhatsApp</h3>
+                <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">+92 300 0000000</p>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Placeholder number</span>
+              </div>
+            </a>
+
+            <!-- Instagram Profile Placeholder -->
+            <a href="https://instagram.com/magicbliss_placeholder" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex h-full items-start gap-4 rounded-lg border border-outline-variant bg-surface-container p-5 transition-colors duration-state-change hover:border-primary hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">photo_camera</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Instagram</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">@magicbliss.food</p>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Add your profile link</span>
+              </div>
+            </a>
+
+            <!-- Facebook Page Placeholder -->
+            <a href="https://facebook.com/magicbliss_placeholder" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex h-full items-start gap-4 rounded-lg border border-outline-variant bg-surface-container p-5 transition-colors duration-state-change hover:border-primary hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">public</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Facebook</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Magic Bliss Official</p>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Add your page link</span>
+              </div>
+            </a>
+
+            <!-- Business Location Placeholder -->
+            <div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex h-full items-start gap-4 rounded-lg border border-outline-variant bg-surface-container p-5">
+              <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">location_on</span>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Location</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Your Street Address, City</p>
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Delivery Service Available</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest py-10">
+      <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 md:flex-row md:items-center md:justify-between md:px-8">
+        <div class="flex flex-col gap-1">
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Magic Bliss</span>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Good Food. Good Mood. — Sweet and Savoury Delights.</span>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-6" aria-label="Footer Navigation">
+          <a href="#home" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Home</a>
+          <a href="#menu" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Our Menu</a>
+          <a href="#about" class="font-label text-label-lg text-on-surface-variant hover:text-primary">About Us</a>
+          <a href="#order" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Order</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Contact</a>
+        </nav>
+
+        <p class="font-label text-label-sm text-outline" data-design-text-token="label-sm">
+          © 2026 Magic Bliss. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION: Replace with your WhatsApp Business number (country code + number, no + or spaces)
+    // Example for Pakistan: "923001234567"
+    const WHATSAPP_BUSINESS_NUMBER = "YOUR_WHATSAPP_NUMBER";
+    // =========================================================================
+
+    function buildWhatsAppUrl(message) {
+      const encoded = encodeURIComponent(message);
+      return `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${encoded}`;
+    }
+
+    // Wire all WhatsApp buttons & links
+    function syncWhatsAppLinks() {
+      document.querySelectorAll('[data-whatsapp-link]').forEach((el) => {
+        const msg = el.getAttribute('data-whatsapp-message') || 'Hello Magic Bliss! I would like to place an order.';
+        el.setAttribute('href', buildWhatsAppUrl(msg));
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener noreferrer');
+      });
+    }
+    syncWhatsAppLinks();
+
+    // Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileIcon = document.getElementById('mobile-menu-icon');
+
+    if (mobileToggle && mobileMenu && mobileIcon) {
+      mobileToggle.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileToggle.setAttribute('aria-expanded', String(isHidden));
+        mobileIcon.textContent = isHidden ? 'close' : 'menu';
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+          mobileIcon.textContent = 'menu';
+        });
+      });
+    }
+
+    // Menu Category Filtering
+    const filterButtons = document.querySelectorAll('.menu-filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-container');
+          b.classList.add('border', 'border-outline-variant', 'bg-surface-container', 'text-on-surface-variant');
+        });
+        btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container', 'text-on-surface-variant');
+        btn.classList.add('bg-primary-container', 'text-on-primary-container');
+
+        menuCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Sundae Flavour Selector
+    const sundaeButtons = document.querySelectorAll('.sundae-flavour-btn');
+    const sundaeOrderBtn = document.getElementById('sundae-order-btn');
+
+    sundaeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const flavour = btn.getAttribute('data-sundae-flavour');
+
+        sundaeButtons.forEach((b) => {
+          b.classList.remove('border-primary', 'bg-primary-container', 'text-on-primary-container');
+          b.classList.add('border-outline-variant', 'bg-surface-container-high', 'text-on-surface-variant');
+        });
+        btn.classList.remove('border-outline-variant', 'bg-surface-container-high', 'text-on-surface-variant');
+        btn.classList.add('border-primary', 'bg-primary-container', 'text-on-primary-container');
+
+        if (sundaeOrderBtn) {
+          const msg = `Hello Magic Bliss! I would like to order Sundae Glasses — ${flavour} (Rs. 250).`;
+          sundaeOrderBtn.setAttribute('data-whatsapp-message', msg);
+          sundaeOrderBtn.setAttribute('href', buildWhatsAppUrl(msg));
+        }
+      });
+    });
+
+    // Interactive Quick Order Builder
+    const orderSelect = document.getElementById('order-item-select');
+    const orderQty = document.getElementById('order-qty-input');
+    const customOrderBtn = document.getElementById('custom-whatsapp-order-btn');
+
+    function updateCustomOrderLink() {
+      if (!orderSelect || !orderQty || !customOrderBtn) return;
+      const item = orderSelect.value;
+      const qty = Math.max(1, parseInt(orderQty.value || '1', 10));
+      const msg = `Hello Magic Bliss! I would like to order ${qty}x ${item}. Please let me know the delivery details.`;
+      customOrderBtn.setAttribute('href', buildWhatsAppUrl(msg));
+    }
+
+    if (orderSelect && orderQty) {
+      orderSelect.addEventListener('change', updateCustomOrderLink);
+      orderQty.addEventListener('input', updateCustomOrderLink);
+      updateCustomOrderLink();
+    }
+  </script>
+
+
+</body></html>

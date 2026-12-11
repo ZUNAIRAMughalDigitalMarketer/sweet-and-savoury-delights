@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic Bliss: share preview</title>
+<link rel="icon" href="../site/favicon.ico">
+<style>
+  :root { --og: url('../site/assets/img/og-image.jpg'); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 24px 64px; background: #ECEAE6; color: #1c1c1c; font: 15px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .lede { margin: 0 0 32px; color: #555; max-width: 70ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 28px; align-items: start; }
+  figure { margin: 0; }
+  figcaption { font-weight: 600; font-size: 13px; color: #444; margin: 0 0 10px; }
+  figcaption span { font-weight: 400; color: #777; }
+  .og { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+
+  /* WhatsApp-style chat */
+  .chat { background: #0B141A; border-radius: 16px; padding: 18px 14px; }
+  .bubble { margin-left: auto; max-width: 340px; background: #005C4B; color: #E9EDEF; border-radius: 10px 0 10px 10px; padding: 4px 4px 6px; font-size: 14.5px; }
+  .bubble .card { background: #025144; border-radius: 7px; overflow: hidden; }
+  .bubble .card .txt { padding: 8px 10px 10px; }
+  .bubble .t { font-weight: 600; color: #E9EDEF; }
+  .bubble .d { color: #A7C3BC; font-size: 13px; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bubble .u { color: #A7C3BC; font-size: 12.5px; margin-top: 4px; }
+  .bubble .msg { padding: 6px 6px 0; }
+  .bubble .msg a { color: #53BDEB; }
+  .bubble .time { text-align: right; font-size: 11px; color: #A7C3BC; padding: 2px 6px 0; }
+  .compact { display: flex; gap: 0; }
+  .compact .thumb { width: 88px; flex-shrink: 0; background: var(--og) center / cover; }
+  .compact .txt { padding: 8px 10px; }
+
+  /* Facebook-style post */
+  .fb { background: #fff; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.15); overflow: hidden; }
+  .fb .head { display: flex; gap: 10px; align-items: center; padding: 12px 14px; }
+  .fb .head img { width: 40px; height: 40px; border-radius: 50%; }
+  .fb .head b { display: block; font-size: 14.5px; }
+  .fb .head small { color: #65676B; }
+  .fb .post { padding: 0 14px 12px; }
+  .fb .meta { background: #F0F2F5; padding: 10px 14px 12px; }
+  .fb .meta .u { color: #65676B; font-size: 12.5px; text-transform: uppercase; }
+  .fb .meta .t { font-weight: 600; font-size: 16px; margin-top: 2px; }
+  .fb .meta .d { color: #65676B; font-size: 14px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* X-style card */
+  .x { background: #000; color: #E7E9EA; border-radius: 16px; padding: 14px; }
+  .x .who { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .x .who img { width: 40px; height: 40px; border-radius: 50%; }
+  .x .who small { color: #71767B; }
+  .x .card { position: relative; border: 1px solid #2F3336; border-radius: 16px; overflow: hidden; }
+  .x .card .dom { position: absolute; left: 12px; bottom: 12px; background: rgba(0,0,0,.77); color: #fff; font-size: 13px; padding: 1px 6px; border-radius: 4px; }
+  .x .src { color: #71767B; font-size: 13px; margin-top: 4px; }
+
+  /* Browser tab + home screen */
+  .chrome { background: #DEE1E6; border-radius: 12px; padding: 8px 8px 0; }
+  .tab { display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 10px 10px 0 0; padding: 9px 16px 9px 12px; font-size: 13px; max-width: 290px; }
+  .tab img { width: 16px; height: 16px; }
+  .tab span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .addr { background: #fff; padding: 10px 14px 12px; border-radius: 0 10px 0 0; font-size: 13px; color: #444; }
+  .home { margin-top: 18px; background: linear-gradient(160deg, #3b4a6b, #a26f57); border-radius: 16px; padding: 22px; display: flex; gap: 22px; }
+  .app { width: 64px; text-align: center; color: #fff; font-size: 11.5px; }
+  .app img, .app i { display: block; width: 64px; height: 64px; border-radius: 15px; margin-bottom: 6px; }
+  .app i { background: rgba(255,255,255,.25); }
+  .note { margin-top: 36px; padding: 16px 18px; background: #fff; border-radius: 10px; color: #444; }
+  .note code { background: #F0F2F5; padding: 1px 5px; border-radius: 4px; }
+  .full { margin-top: 28px; }
+  .full img { width: 100%; border-radius: 10px; display: block; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Magic Bliss: how the link looks when shared</h1>
+  <p class="lede">Approximate previews of the website link on WhatsApp, Facebook and X, plus the browser tab and phone home-screen icon. Each app draws its own frame; the picture, title and description come from the site's share tags.</p>
+
+  <div class="grid">
+    <figure>
+      <figcaption>WhatsApp <span>(large preview, most chats)</span></figcaption>
+      <div class="chat">
+        <div class="bubble">
+          <div class="card">
+            <img class="og" src="../site/assets/img/og-image.jpg" alt="">
+            <div class="txt">
+              <div class="t">Magic Bliss | Good Food. Good Mood.</div>
+              <div class="d">Chicken bread, lasagna, pastas and sundae glasses, made fresh to order. Home delivery. Order on WhatsApp: 0321 5598879.</div>
+              <div class="u">magicbliss.pk</div>
+            </div>
+          </div>
+          <div class="msg">Our menu is online 😋 <a>https://magicbliss.pk</a></div>
+          <div class="time">9:41 PM ✓✓</div>
+        </div>
+      </div>
+    </figure>
+
+    <figure>
+      <figcaption>WhatsApp <span>(compact preview, shows the centre of the image)</span></figcaption>
+      <div class="chat">
+        <div class="bubble">
+          <div class="card compact">
+            <div class="thumb"></div>
+            <div class="txt">
+              <div class="t">Magic Bliss | Good Food. Good Mood.</div>
+              <div class="d">Chicken bread, lasagna, pastas and sundae glasses, made fresh to order.</div>
+              <div class="u">magicbliss.pk</div>
+            </div>
+          </div>
+          <div class="msg"><a>https://magicbliss.pk</a></div>
+          <div class="time">9:41 PM ✓✓</div>
+        </div>
+      </div>
+    </figure>
+
+    <figure>
+      <figcaption>Facebook post</figcaption>
+      <div class="fb">
+        <div class="head"><img src="../site/assets/img/icon-192.png" alt=""><div><b>Magic Bliss</b><small>Just now · 🌐</small></div></div>
+        <div class="post">Fresh menu, home delivery. Order in one WhatsApp message!</div>
+        <img class="og" src="../site/assets/img/og-image.jpg" alt="">
+        <div class="meta">
+          <div class="u">magicbliss.pk</div>
+          <div class="t">Magic Bliss | Good Food. Good Mood.</div>
+          <div class="d">Chicken bread, lasagna, pastas and sundae glasses, made fresh to order.</div>
+        </div>
+      </div>
+    </figure>
+
+    <figure>
+      <figcaption>X (Twitter) post</figcaption>
+      <div class="x">
+        <div class="who"><img src="../site/assets/img/icon-192.png" alt=""><div><b>Magic Bliss</b> <small>@magicbliss · 1m</small></div></div>
+        <div>Pizza muffins, lasagna, sundae glasses and more. Order on WhatsApp 👇</div>
+        <div class="card" style="margin-top:10px"><img class="og" src="../site/assets/img/og-image.jpg" alt=""><span class="dom">magicbliss.pk</span></div>
+        <div class="src">From magicbliss.pk</div>
+      </div>
+    </figure>
+
+    <figure>
+      <figcaption>Browser tab (favicon) and phone home screen</figcaption>
+      <div class="chrome">
+        <div class="tab"><img src="../site/favicon-32.png" alt=""><span>Magic Bliss | Sweet &amp; Savoury Food, Order on WhatsApp</span></div>
+        <div class="addr">🔒 magicbliss.pk</div>
+      </div>
+      <div class="home">
+        <div class="app"><img src="../site/assets/img/apple-touch-icon.png" alt="">Magic Bliss</div>
+        <div class="app"><i></i>&nbsp;</div>
+        <div class="app"><i></i>&nbsp;</div>
+        <div class="app"><i></i>&nbsp;</div>
+      </div>
+    </figure>
+  </div>
+
+  <figure class="full">
+    <figcaption>The share image itself <span>(site/assets/img/og-image.jpg, 1200 × 630)</span></figcaption>
+    <img src="../site/assets/img/og-image.jpg" alt="Magic Bliss share image">
+  </figure>
+
+  <p class="note">"magicbliss.pk" is only a stand-in until the real domain is known. Social apps only show the picture once the site is live: the share tags in <code>site/index.html</code> must then use full links with the real domain (og:image, twitter:image, og:url); publish, then paste the link into the <strong>Facebook Sharing Debugger</strong> to refresh its cached preview.</p>
+</main>
+</body>
+</html>

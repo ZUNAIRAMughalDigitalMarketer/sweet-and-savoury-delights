@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+*.log
+# local Claude Code setup (skills/settings), not part of the site
+.claude/

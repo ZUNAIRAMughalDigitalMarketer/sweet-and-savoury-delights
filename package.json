@@ -1,0 +1,11 @@
+{
+  "name": "magic-bliss-website",
+  "private": true,
+  "scripts": {
+    "build": "./build.sh",
+    "dev": "tailwindcss -c tailwind.config.js -i src/input.css -o site/assets/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
