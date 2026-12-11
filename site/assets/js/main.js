@@ -58,8 +58,6 @@
   const send = document.getElementById('order-send');
   const cartList = document.getElementById('cart-list');
   const rowTpl = document.getElementById('cart-row');
-  const barLinkEl = document.getElementById('order-bar-link');
-  const barText = document.getElementById('order-bar-text');
   const fmt = (n) => `Rs. ${n.toLocaleString('en-PK')}`;
   const MAX_QTY = 50;
   const STORE_KEY = 'magic-bliss-order';
@@ -170,7 +168,8 @@
         const n = qtyOf(box.dataset.value);
         box.querySelector('.card-in-order-text').textContent = n ? `✓ ${n} in your order` : '';
       });
-      // general "Order on WhatsApp" buttons (header, mobile menu, hero) send the order list once it has dishes
+      // every general "Order on WhatsApp" button (header, mobile menu, hero, bottom bar) is marked
+      // data-order-link and sends the order list once it has dishes, so they can never disagree
       orderLinks.forEach((link) => {
         const text = link.querySelector('.order-link-text');
         if (empty) {
@@ -341,6 +340,15 @@
       e.preventDefault();
       addLine(selected.dataset.value, clampQty());
       qty.value = 1;
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key !== STORE_KEY) return;
+      try {
+        cart = (JSON.parse(e.newValue) || []).filter((l) => byValue.has(l.value))
+          .map((l) => ({ value: l.value, qty: Math.min(MAX_QTY, Math.max(1, l.qty | 0)) }));
+      } catch { cart = []; }
+      render();
     });
 
     render();
