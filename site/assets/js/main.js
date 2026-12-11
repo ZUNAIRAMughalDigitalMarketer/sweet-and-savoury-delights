@@ -25,6 +25,10 @@
     toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
     mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    // the menu floats over the page; tapping anywhere outside the header closes it
+    document.addEventListener('pointerdown', (e) => {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !e.target.closest('header')) setOpen(false);
+    });
   }
 
   // Menu filter
