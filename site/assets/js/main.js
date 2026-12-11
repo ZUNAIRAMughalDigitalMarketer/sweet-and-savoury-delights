@@ -224,7 +224,7 @@
         qtyEl.textContent = n;
         dec.disabled = n <= 1;
         inc.disabled = n >= MAX_QTY;
-        add.setAttribute('aria-label', `Add ${n} ${value} to order`);
+        add.setAttribute('aria-label', `Add to order: ${n} ${value}`);
       };
       dec.addEventListener('click', () => { n = Math.max(1, n - 1); show(); });
       inc.addEventListener('click', () => { n = Math.min(MAX_QTY, n + 1); show(); });

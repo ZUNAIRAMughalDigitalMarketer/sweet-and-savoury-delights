@@ -9,14 +9,14 @@
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=84b7803c">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=a01077e1">
 
-  <!-- Social share preview (WhatsApp, Facebook, X). Once the site has a domain, og:image / twitter:image must be full URLs (https://your-domain/assets/img/og-image.jpg?v=84b7803c) and og:url should be added. -->
+  <!-- Social share tags. build.sh turns these image links into full URLs on Vercel and adds og:url + canonical. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Magic Bliss">
   <meta property="og:title" content="Magic Bliss | Good Food. Good Mood.">
   <meta property="og:description" content="Chicken bread, lasagna, pastas and sundae glasses, made fresh to order. Home delivery. Order on WhatsApp: 0321 5598879.">
-  <meta property="og:image" content="assets/img/og-image.jpg?v=84b7803c">
+  <meta property="og:image" content="assets/img/og-image.jpg?v=a01077e1">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -25,13 +25,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Magic Bliss | Good Food. Good Mood.">
   <meta name="twitter:description" content="Chicken bread, lasagna, pastas and sundae glasses, made fresh to order. Order on WhatsApp.">
-  <meta name="twitter:image" content="assets/img/og-image.jpg?v=84b7803c">
+  <meta name="twitter:image" content="assets/img/og-image.jpg?v=a01077e1">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@0,600;0,700;1,600&amp;family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/lasagna-800.webp?v=84b7803c" type="image/webp">
-  <link rel="stylesheet" href="assets/css/styles.css?v=8306d880">
+  <link rel="preload" href="assets/fonts/faustina.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/lasagna-800.webp?v=a01077e1" imagesrcset="assets/img/lasagna-320.webp?v=a01077e1 320w, assets/img/lasagna-480.webp?v=a01077e1 480w, assets/img/lasagna-640.webp?v=a01077e1 640w, assets/img/lasagna-800.webp?v=a01077e1 800w" imagesizes="(min-width: 1024px) 380px, 58vw" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7d0fcd15">
 
   <script type="application/ld+json">
   {
@@ -42,8 +41,8 @@
     "telephone": "+92-321-5598879",
     "servesCuisine": ["Bakery", "Italian", "Desserts"],
     "priceRange": "Rs. 119 - Rs. 600",
-    "image": "assets/img/og-image.jpg?v=84b7803c",
-    "logo": "assets/img/icon-512.png?v=84b7803c"
+    "image": "assets/img/og-image.jpg?v=a01077e1",
+    "logo": "assets/img/icon-512.png?v=a01077e1"
   }
   </script>
 </head>
@@ -71,7 +70,7 @@
   <header class="sticky top-0 z-50 border-b border-outline-variant bg-surface-container-lowest/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8">
       <a href="#home" class="block shrink-0 rounded-md" aria-label="Magic Bliss, back to top">
-        <img src="assets/img/logo-180.webp?v=84b7803c" srcset="assets/img/logo-180.webp?v=84b7803c 180w, assets/img/logo-418.webp?v=84b7803c 418w" sizes="90px" width="180" height="121" alt="Magic Bliss, Good Food. Good Mood." class="h-[52px] w-auto md:h-[60px]">
+        <img src="assets/img/logo-180.webp?v=a01077e1" srcset="assets/img/logo-180.webp?v=a01077e1 180w, assets/img/logo-418.webp?v=a01077e1 418w" sizes="90px" width="180" height="121" alt="Magic Bliss, Good Food. Good Mood." class="h-[52px] w-auto md:h-[60px]">
       </a>
 
       <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
@@ -147,15 +146,15 @@
         </div>
 
         <!-- Photo mosaic with a poster-style price seal -->
-        <div class="rise relative grid grid-cols-5 grid-rows-2 gap-3 sm:gap-4 lg:col-span-6" style="--i:2">
+        <div class="relative grid grid-cols-5 grid-rows-2 gap-3 sm:gap-4 lg:col-span-6">
           <div class="photo col-span-3 row-span-2 rounded-xl bg-surface-container-lowest">
-            <img src="assets/img/lasagna-800.webp?v=84b7803c" srcset="assets/img/lasagna-480.webp?v=84b7803c 480w, assets/img/lasagna-800.webp?v=84b7803c 800w" sizes="(min-width: 1024px) 380px, 60vw" width="800" height="600" fetchpriority="high" alt="A thick slice of baked lasagna with layers of mince and melted cheese" class="h-full min-h-[320px] w-full object-cover sm:min-h-[460px]">
+            <img src="assets/img/lasagna-800.webp?v=a01077e1" srcset="assets/img/lasagna-320.webp?v=a01077e1 320w, assets/img/lasagna-480.webp?v=a01077e1 480w, assets/img/lasagna-640.webp?v=a01077e1 640w, assets/img/lasagna-800.webp?v=a01077e1 800w" sizes="(min-width: 1024px) 380px, 58vw" width="800" height="600" fetchpriority="high" alt="A thick slice of baked lasagna with layers of mince and melted cheese" class="h-full min-h-[320px] w-full object-cover sm:min-h-[460px]">
           </div>
           <div class="photo col-span-2 rounded-xl bg-surface-container-lowest">
-            <img src="assets/img/chicken-bread-480.webp?v=84b7803c" width="480" height="360" alt="Two braided chicken bread loaves with sesame seeds" class="h-full w-full object-cover">
+            <img src="assets/img/chicken-bread-480.webp?v=a01077e1" srcset="assets/img/chicken-bread-320.webp?v=a01077e1 320w, assets/img/chicken-bread-480.webp?v=a01077e1 480w" sizes="(min-width: 1024px) 230px, 38vw" width="480" height="360" alt="Two braided chicken bread loaves with sesame seeds" class="h-full w-full object-cover">
           </div>
           <div class="photo col-span-2 rounded-xl bg-surface-container-lowest">
-            <img src="assets/img/sundae-glasses-480.webp?v=84b7803c" width="480" height="360" alt="Layered sundae glasses in chocolate, Oreo, pineapple and coffee flavours" class="h-full w-full object-cover object-[50%_60%]">
+            <img src="assets/img/sundae-glasses-480.webp?v=a01077e1" srcset="assets/img/sundae-glasses-320.webp?v=a01077e1 320w, assets/img/sundae-glasses-480.webp?v=a01077e1 480w" sizes="(min-width: 1024px) 230px, 38vw" width="480" height="360" alt="Layered sundae glasses in chocolate, Oreo, pineapple and coffee flavours" class="h-full w-full object-cover object-[50%_60%]">
           </div>
           <div class="stamp absolute -bottom-5 left-[52%] h-24 w-24 -translate-x-1/2 sm:h-28 sm:w-28" aria-hidden="true">
             <span class="text-label-sm font-body text-on-surface-variant">Lasagna</span>
@@ -185,7 +184,7 @@
         <div id="menu-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             <article class="menu-card card flex flex-col overflow-hidden rounded-lg bg-surface-container" data-category="bakery">
               <div class="photo aspect-[4/3] bg-surface-container-low">
-                <img src="assets/img/pizza-muffins-480.webp?v=84b7803c" srcset="assets/img/pizza-muffins-480.webp?v=84b7803c 480w, assets/img/pizza-muffins-800.webp?v=84b7803c 800w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="Pizza Muffins" class="h-full w-full object-cover">
+                <img src="assets/img/pizza-muffins-480.webp?v=a01077e1" srcset="assets/img/pizza-muffins-320.webp?v=a01077e1 320w, assets/img/pizza-muffins-480.webp?v=a01077e1 480w, assets/img/pizza-muffins-640.webp?v=a01077e1 640w, assets/img/pizza-muffins-800.webp?v=a01077e1 800w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="480" height="360" loading="lazy" decoding="async" alt="Pizza Muffins" class="h-full w-full object-cover">
               </div>
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <div class="flex items-start justify-between gap-3">
@@ -211,7 +210,7 @@
             </article>
             <article class="menu-card card flex flex-col overflow-hidden rounded-lg bg-surface-container" data-category="bakery">
               <div class="photo aspect-[4/3] bg-surface-container-low">
-                <img src="assets/img/chicken-bread-480.webp?v=84b7803c" srcset="assets/img/chicken-bread-480.webp?v=84b7803c 480w, assets/img/chicken-bread-800.webp?v=84b7803c 800w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="Chicken Bread" class="h-full w-full object-cover">
+                <img src="assets/img/chicken-bread-480.webp?v=a01077e1" srcset="assets/img/chicken-bread-320.webp?v=a01077e1 320w, assets/img/chicken-bread-480.webp?v=a01077e1 480w, assets/img/chicken-bread-640.webp?v=a01077e1 640w, assets/img/chicken-bread-800.webp?v=a01077e1 800w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="480" height="360" loading="lazy" decoding="async" alt="Chicken Bread" class="h-full w-full object-cover">
               </div>
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <div class="flex items-start justify-between gap-3">
@@ -237,7 +236,7 @@
             </article>
             <article class="menu-card card flex flex-col overflow-hidden rounded-lg bg-surface-container" data-category="bakery">
               <div class="photo aspect-[4/3] bg-surface-container-low">
-                <img src="assets/img/chicken-buns-480.webp?v=84b7803c" srcset="assets/img/chicken-buns-480.webp?v=84b7803c 480w, assets/img/chicken-buns-800.webp?v=84b7803c 800w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="Chicken Buns" class="h-full w-full object-cover">
+                <img src="assets/img/chicken-buns-480.webp?v=a01077e1" srcset="assets/img/chicken-buns-320.webp?v=a01077e1 320w, assets/img/chicken-buns-480.webp?v=a01077e1 480w, assets/img/chicken-buns-640.webp?v=a01077e1 640w, assets/img/chicken-buns-800.webp?v=a01077e1 800w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="480" height="360" loading="lazy" decoding="async" alt="Chicken Buns" class="h-full w-full object-cover">
               </div>
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <div class="flex items-start justify-between gap-3">
@@ -263,7 +262,7 @@
             </article>
             <article class="menu-card card flex flex-col overflow-hidden rounded-lg bg-surface-container" data-category="bakery">
               <div class="photo aspect-[4/3] bg-surface-container-low">
-                <img src="assets/img/pizza-sandwich-480.webp?v=84b7803c" srcset="assets/img/pizza-sandwich-480.webp?v=84b7803c 480w, assets/img/pizza-sandwich-680.webp?v=84b7803c 680w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="Pizza Sandwich" class="h-full w-full object-cover">
+                <img src="assets/img/pizza-sandwich-480.webp?v=a01077e1" srcset="assets/img/pizza-sandwich-320.webp?v=a01077e1 320w, assets/img/pizza-sandwich-480.webp?v=a01077e1 480w, assets/img/pizza-sandwich-640.webp?v=a01077e1 640w, assets/img/pizza-sandwich-680.webp?v=a01077e1 680w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="480" height="360" loading="lazy" decoding="async" alt="Pizza Sandwich" class="h-full w-full object-cover">
               </div>
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <div class="flex items-start justify-between gap-3">
@@ -289,7 +288,7 @@
             </article>
             <article class="menu-card card flex flex-col overflow-hidden rounded-lg bg-surface-container" data-category="mains">
               <div class="photo aspect-[4/3] bg-surface-container-low">
-                <img src="assets/img/lasagna-480.webp?v=84b7803c" srcset="assets/img/lasagna-480.webp?v=84b7803c 480w, assets/img/lasagna-800.webp?v=84b7803c 800w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="Lasagna" class="h-full w-full object-cover">
+                <img src="assets/img/lasagna-480.webp?v=a01077e1" srcset="assets/img/lasagna-320.webp?v=a01077e1 320w, assets/img/lasagna-480.webp?v=a01077e1 480w, assets/img/lasagna-640.webp?v=a01077e1 640w, assets/img/lasagna-800.webp?v=a01077e1 800w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="480" height="360" loading="lazy" decoding="async" alt="Lasagna" class="h-full w-full object-cover">
               </div>
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <div class="flex items-start justify-between gap-3">
@@ -315,7 +314,7 @@
             </article>
             <article class="menu-card card flex flex-col overflow-hidden rounded-lg bg-surface-container" data-category="mains">
               <div class="photo aspect-[4/3] bg-surface-container-low">
-                <img src="assets/img/chicken-spaghetti-480.webp?v=84b7803c" srcset="assets/img/chicken-spaghetti-480.webp?v=84b7803c 480w, assets/img/chicken-spaghetti-800.webp?v=84b7803c 800w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="Chicken Spaghetti" class="h-full w-full object-cover">
+                <img src="assets/img/chicken-spaghetti-480.webp?v=a01077e1" srcset="assets/img/chicken-spaghetti-320.webp?v=a01077e1 320w, assets/img/chicken-spaghetti-480.webp?v=a01077e1 480w, assets/img/chicken-spaghetti-640.webp?v=a01077e1 640w, assets/img/chicken-spaghetti-800.webp?v=a01077e1 800w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="480" height="360" loading="lazy" decoding="async" alt="Chicken Spaghetti" class="h-full w-full object-cover">
               </div>
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <div class="flex items-start justify-between gap-3">
@@ -341,7 +340,7 @@
             </article>
             <article class="menu-card card flex flex-col overflow-hidden rounded-lg bg-surface-container" data-category="mains">
               <div class="photo aspect-[4/3] bg-surface-container-low">
-                <img src="assets/img/white-sauce-pasta-480.webp?v=84b7803c" srcset="assets/img/white-sauce-pasta-480.webp?v=84b7803c 480w, assets/img/white-sauce-pasta-800.webp?v=84b7803c 800w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="White Sauce Pasta" class="h-full w-full object-cover">
+                <img src="assets/img/white-sauce-pasta-480.webp?v=a01077e1" srcset="assets/img/white-sauce-pasta-320.webp?v=a01077e1 320w, assets/img/white-sauce-pasta-480.webp?v=a01077e1 480w, assets/img/white-sauce-pasta-640.webp?v=a01077e1 640w, assets/img/white-sauce-pasta-800.webp?v=a01077e1 800w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="480" height="360" loading="lazy" decoding="async" alt="White Sauce Pasta" class="h-full w-full object-cover">
               </div>
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <div class="flex items-start justify-between gap-3">
@@ -367,14 +366,14 @@
             </article>
             <article class="menu-card card flex flex-col overflow-hidden rounded-lg bg-surface-container" data-category="sweets">
               <div class="photo aspect-[4/3] bg-surface-container-low">
-                <img src="assets/img/sundae-oreo-crunch-480.webp?v=84b7803c" srcset="assets/img/sundae-oreo-crunch-480.webp?v=84b7803c 480w, assets/img/sundae-oreo-crunch-800.webp?v=84b7803c 800w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="Sundae Glasses (Oreo Crunch)" class="h-full w-full object-cover">
+                <img src="assets/img/sundae-oreo-crunch-480.webp?v=a01077e1" srcset="assets/img/sundae-oreo-crunch-320.webp?v=a01077e1 320w, assets/img/sundae-oreo-crunch-480.webp?v=a01077e1 480w, assets/img/sundae-oreo-crunch-640.webp?v=a01077e1 640w, assets/img/sundae-oreo-crunch-800.webp?v=a01077e1 800w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="480" height="360" loading="lazy" decoding="async" alt="Sundae Glasses (Oreo Crunch)" class="h-full w-full object-cover">
               </div>
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <div class="flex items-start justify-between gap-3">
                   <h3 class="font-display text-title-lg text-on-surface">Sundae Glasses<span class="block font-body text-label-lg text-primary">(Oreo Crunch)</span></h3>
                   <p class="shrink-0 pt-0.5 font-body text-title-md text-primary tabular-nums">Rs. 250</p>
                 </div>
-                <p class="font-body text-body-md text-on-surface-variant">Cream and cake layers topped with crushed Oreo and a whole cookie. Price is per glass.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Whipped cream layered with crushed Oreo, topped with Oreo crumbs and a whole cookie. Price is per glass.</p>
                 <div class="card-order mt-auto flex flex-col gap-2 pt-1" data-value="Sundae Glasses (Oreo Crunch)">
                   <div class="flex items-center gap-2">
                     <div class="flex h-11 shrink-0 items-center rounded-full bg-surface-container-low shadow-[0_0_0_1px_theme(colors.outline-variant)]" role="group" aria-label="Quantity of Sundae Glasses (Oreo Crunch)">
@@ -393,14 +392,14 @@
             </article>
             <article class="menu-card card flex flex-col overflow-hidden rounded-lg bg-surface-container" data-category="sweets">
               <div class="photo aspect-[4/3] bg-surface-container-low">
-                <img src="assets/img/sundae-chocolate-delight-480.webp?v=84b7803c" srcset="assets/img/sundae-chocolate-delight-480.webp?v=84b7803c 480w, assets/img/sundae-chocolate-delight-800.webp?v=84b7803c 800w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="Sundae Glasses (Chocolate Delight)" class="h-full w-full object-cover">
+                <img src="assets/img/sundae-chocolate-delight-480.webp?v=a01077e1" srcset="assets/img/sundae-chocolate-delight-320.webp?v=a01077e1 320w, assets/img/sundae-chocolate-delight-480.webp?v=a01077e1 480w, assets/img/sundae-chocolate-delight-640.webp?v=a01077e1 640w, assets/img/sundae-chocolate-delight-800.webp?v=a01077e1 800w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="480" height="360" loading="lazy" decoding="async" alt="Sundae Glasses (Chocolate Delight)" class="h-full w-full object-cover">
               </div>
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <div class="flex items-start justify-between gap-3">
                   <h3 class="font-display text-title-lg text-on-surface">Sundae Glasses<span class="block font-body text-label-lg text-primary">(Chocolate Delight)</span></h3>
                   <p class="shrink-0 pt-0.5 font-body text-title-md text-primary tabular-nums">Rs. 250</p>
                 </div>
-                <p class="font-body text-body-md text-on-surface-variant">Cream, cake crumble and chocolate sauce in layers, topped with chocolate chunks. Price is per glass.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Cream, cake crumble and chocolate sauce in layers, topped with chocolate drizzle, shavings and a chocolate chunk. Price is per glass.</p>
                 <div class="card-order mt-auto flex flex-col gap-2 pt-1" data-value="Sundae Glasses (Chocolate Delight)">
                   <div class="flex items-center gap-2">
                     <div class="flex h-11 shrink-0 items-center rounded-full bg-surface-container-low shadow-[0_0_0_1px_theme(colors.outline-variant)]" role="group" aria-label="Quantity of Sundae Glasses (Chocolate Delight)">
@@ -419,14 +418,14 @@
             </article>
             <article class="menu-card card flex flex-col overflow-hidden rounded-lg bg-surface-container" data-category="sweets">
               <div class="photo aspect-[4/3] bg-surface-container-low">
-                <img src="assets/img/sundae-pineapple-480.webp?v=84b7803c" srcset="assets/img/sundae-pineapple-480.webp?v=84b7803c 480w, assets/img/sundae-pineapple-800.webp?v=84b7803c 800w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="Sundae Glasses (Pineapple)" class="h-full w-full object-cover">
+                <img src="assets/img/sundae-pineapple-480.webp?v=a01077e1" srcset="assets/img/sundae-pineapple-320.webp?v=a01077e1 320w, assets/img/sundae-pineapple-480.webp?v=a01077e1 480w, assets/img/sundae-pineapple-640.webp?v=a01077e1 640w, assets/img/sundae-pineapple-800.webp?v=a01077e1 800w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="480" height="360" loading="lazy" decoding="async" alt="Sundae Glasses (Pineapple)" class="h-full w-full object-cover">
               </div>
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <div class="flex items-start justify-between gap-3">
                   <h3 class="font-display text-title-lg text-on-surface">Sundae Glasses<span class="block font-body text-label-lg text-primary">(Pineapple)</span></h3>
                   <p class="shrink-0 pt-0.5 font-body text-title-md text-primary tabular-nums">Rs. 250</p>
                 </div>
-                <p class="font-body text-body-md text-on-surface-variant">Light cream and cake layers topped with juicy pineapple pieces. Price is per glass.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Sponge cake, cream and pineapple chunks in layers, topped with whipped cream and more pineapple. Price is per glass.</p>
                 <div class="card-order mt-auto flex flex-col gap-2 pt-1" data-value="Sundae Glasses (Pineapple)">
                   <div class="flex items-center gap-2">
                     <div class="flex h-11 shrink-0 items-center rounded-full bg-surface-container-low shadow-[0_0_0_1px_theme(colors.outline-variant)]" role="group" aria-label="Quantity of Sundae Glasses (Pineapple)">
@@ -445,14 +444,14 @@
             </article>
             <article class="menu-card card flex flex-col overflow-hidden rounded-lg bg-surface-container" data-category="sweets">
               <div class="photo aspect-[4/3] bg-surface-container-low">
-                <img src="assets/img/sundae-coffee-480.webp?v=84b7803c" srcset="assets/img/sundae-coffee-480.webp?v=84b7803c 480w, assets/img/sundae-coffee-800.webp?v=84b7803c 800w" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" width="480" height="360" loading="lazy" decoding="async" alt="Sundae Glasses (Coffee)" class="h-full w-full object-cover">
+                <img src="assets/img/sundae-coffee-480.webp?v=a01077e1" srcset="assets/img/sundae-coffee-320.webp?v=a01077e1 320w, assets/img/sundae-coffee-480.webp?v=a01077e1 480w, assets/img/sundae-coffee-640.webp?v=a01077e1 640w, assets/img/sundae-coffee-800.webp?v=a01077e1 800w" sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, calc(100vw - 32px)" width="480" height="360" loading="lazy" decoding="async" alt="Sundae Glasses (Coffee)" class="h-full w-full object-cover">
               </div>
               <div class="flex flex-1 flex-col gap-3 p-5">
                 <div class="flex items-start justify-between gap-3">
                   <h3 class="font-display text-title-lg text-on-surface">Sundae Glasses<span class="block font-body text-label-lg text-primary">(Coffee)</span></h3>
                   <p class="shrink-0 pt-0.5 font-body text-title-md text-primary tabular-nums">Rs. 250</p>
                 </div>
-                <p class="font-body text-body-md text-on-surface-variant">Coffee cream layered with cake and finished with chocolate chips. Price is per glass.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Coffee cream layered with cake crumble and chocolate sauce, topped with chocolate drizzle and coffee beans. Price is per glass.</p>
                 <div class="card-order mt-auto flex flex-col gap-2 pt-1" data-value="Sundae Glasses (Coffee)">
                   <div class="flex items-center gap-2">
                     <div class="flex h-11 shrink-0 items-center rounded-full bg-surface-container-low shadow-[0_0_0_1px_theme(colors.outline-variant)]" role="group" aria-label="Quantity of Sundae Glasses (Coffee)">
@@ -479,10 +478,10 @@
       <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 md:px-8 lg:grid-cols-12 lg:gap-16">
         <div class="grid grid-cols-2 gap-4 lg:col-span-5">
           <div class="photo aspect-square rounded-lg bg-surface-container-lowest">
-            <img src="assets/img/chicken-buns-480.webp?v=84b7803c" width="480" height="360" loading="lazy" decoding="async" alt="Sesame-topped chicken buns, one broken open to show the filling" class="h-full w-full object-cover">
+            <img src="assets/img/chicken-buns-480.webp?v=a01077e1" srcset="assets/img/chicken-buns-320.webp?v=a01077e1 320w, assets/img/chicken-buns-480.webp?v=a01077e1 480w" sizes="(min-width: 1024px) 230px, 46vw" width="480" height="360" loading="lazy" decoding="async" alt="Sesame-topped chicken buns, one broken open to show the filling" class="h-full w-full object-cover">
           </div>
           <div class="photo aspect-square translate-y-8 rounded-lg bg-surface-container-lowest">
-            <img src="assets/img/pizza-muffins-480.webp?v=84b7803c" width="480" height="360" loading="lazy" decoding="async" alt="Pizza muffins topped with olives, tomato and basil" class="h-full w-full object-cover">
+            <img src="assets/img/pizza-muffins-480.webp?v=a01077e1" srcset="assets/img/pizza-muffins-320.webp?v=a01077e1 320w, assets/img/pizza-muffins-480.webp?v=a01077e1 480w" sizes="(min-width: 1024px) 230px, 46vw" width="480" height="360" loading="lazy" decoding="async" alt="Pizza muffins topped with olives, tomato and basil" class="h-full w-full object-cover">
           </div>
         </div>
 
@@ -526,9 +525,9 @@
               <div class="flex flex-col gap-2 min-[380px]:col-span-2 sm:col-span-1">
                 <span id="order-item-label" class="text-label-lg text-on-surface">Dish</span>
                 <div class="relative" id="dish-picker">
-                  <button id="order-item" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="order-list" aria-labelledby="order-item-label order-item-name"
+                  <button id="order-item" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="order-list" aria-labelledby="order-item-label order-item-name order-item-price"
                     class="flex min-h-16 w-full items-center gap-3 rounded-md border border-outline-variant bg-surface-container-low py-2 pl-2 pr-4 text-left transition-colors duration-state-change hover:border-primary focus:border-primary focus:outline-none aria-expanded:border-primary">
-                    <img id="order-item-img" src="assets/img/pizza-muffins-thumb.webp?v=84b7803c" width="48" height="48" alt="" class="h-12 w-12 shrink-0 rounded-sm object-cover">
+                    <img id="order-item-img" src="assets/img/pizza-muffins-thumb.webp?v=a01077e1" width="48" height="48" alt="" class="h-12 w-12 shrink-0 rounded-sm object-cover">
                     <span class="flex min-w-0 flex-1 flex-col">
                       <span id="order-item-name" class="text-title-md leading-tight text-on-surface">Pizza Muffins</span>
                       <span id="order-item-price" class="text-label-sm text-primary tabular-nums">Rs. 119</span>
@@ -537,17 +536,17 @@
                   </button>
                   <ul id="order-list" role="listbox" tabindex="-1" aria-labelledby="order-item-label" hidden
                     class="absolute inset-x-0 top-full z-30 mt-2 max-h-[min(22rem,60vh)] overflow-y-auto overscroll-contain rounded-lg bg-surface-container-high p-1.5 shadow-[0_0_0_1px_theme(colors.outline-variant),0_24px_48px_-12px_rgb(0_0_0/0.8)]">
-                  <li id="dish-0" role="option" aria-selected="true" data-value="Pizza Muffins" data-price="119" data-img="assets/img/pizza-muffins-thumb.webp?v=84b7803c" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/pizza-muffins-thumb.webp?v=84b7803c" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Pizza Muffins</span><span class="text-label-sm text-primary tabular-nums">Rs. 119</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li id="dish-1" role="option" aria-selected="false" data-value="Chicken Bread" data-price="300" data-img="assets/img/chicken-bread-thumb.webp?v=84b7803c" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/chicken-bread-thumb.webp?v=84b7803c" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Chicken Bread</span><span class="text-label-sm text-primary tabular-nums">Rs. 300</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li id="dish-2" role="option" aria-selected="false" data-value="Chicken Buns" data-price="120" data-img="assets/img/chicken-buns-thumb.webp?v=84b7803c" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/chicken-buns-thumb.webp?v=84b7803c" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Chicken Buns</span><span class="text-label-sm text-primary tabular-nums">Rs. 120</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li id="dish-3" role="option" aria-selected="false" data-value="Pizza Sandwich" data-price="250" data-img="assets/img/pizza-sandwich-thumb.webp?v=84b7803c" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/pizza-sandwich-thumb.webp?v=84b7803c" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Pizza Sandwich</span><span class="text-label-sm text-primary tabular-nums">Rs. 250</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li id="dish-4" role="option" aria-selected="false" data-value="Lasagna" data-price="600" data-img="assets/img/lasagna-thumb.webp?v=84b7803c" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/lasagna-thumb.webp?v=84b7803c" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Lasagna</span><span class="text-label-sm text-primary tabular-nums">Rs. 600</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li id="dish-5" role="option" aria-selected="false" data-value="Chicken Spaghetti" data-price="500" data-img="assets/img/chicken-spaghetti-thumb.webp?v=84b7803c" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/chicken-spaghetti-thumb.webp?v=84b7803c" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Chicken Spaghetti</span><span class="text-label-sm text-primary tabular-nums">Rs. 500</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li id="dish-6" role="option" aria-selected="false" data-value="White Sauce Pasta" data-price="500" data-img="assets/img/white-sauce-pasta-thumb.webp?v=84b7803c" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/white-sauce-pasta-thumb.webp?v=84b7803c" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">White Sauce Pasta</span><span class="text-label-sm text-primary tabular-nums">Rs. 500</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li id="dish-7" role="option" aria-selected="false" data-value="Sundae Glasses (Oreo Crunch)" data-price="250" data-img="assets/img/sundae-oreo-crunch-thumb.webp?v=84b7803c" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/sundae-oreo-crunch-thumb.webp?v=84b7803c" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Sundae Glasses (Oreo Crunch)</span><span class="text-label-sm text-primary tabular-nums">Rs. 250</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li id="dish-8" role="option" aria-selected="false" data-value="Sundae Glasses (Chocolate Delight)" data-price="250" data-img="assets/img/sundae-chocolate-delight-thumb.webp?v=84b7803c" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/sundae-chocolate-delight-thumb.webp?v=84b7803c" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Sundae Glasses (Chocolate Delight)</span><span class="text-label-sm text-primary tabular-nums">Rs. 250</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li id="dish-9" role="option" aria-selected="false" data-value="Sundae Glasses (Pineapple)" data-price="250" data-img="assets/img/sundae-pineapple-thumb.webp?v=84b7803c" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/sundae-pineapple-thumb.webp?v=84b7803c" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Sundae Glasses (Pineapple)</span><span class="text-label-sm text-primary tabular-nums">Rs. 250</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li id="dish-10" role="option" aria-selected="false" data-value="Sundae Glasses (Coffee)" data-price="250" data-img="assets/img/sundae-coffee-thumb.webp?v=84b7803c" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/sundae-coffee-thumb.webp?v=84b7803c" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Sundae Glasses (Coffee)</span><span class="text-label-sm text-primary tabular-nums">Rs. 250</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
+                  <li id="dish-0" role="option" aria-selected="true" data-value="Pizza Muffins" data-price="119" data-img="assets/img/pizza-muffins-thumb.webp?v=a01077e1" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/pizza-muffins-thumb.webp?v=a01077e1" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Pizza Muffins</span><span class="text-label-sm text-primary tabular-nums">Rs. 119</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
+                  <li id="dish-1" role="option" aria-selected="false" data-value="Chicken Bread" data-price="300" data-img="assets/img/chicken-bread-thumb.webp?v=a01077e1" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/chicken-bread-thumb.webp?v=a01077e1" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Chicken Bread</span><span class="text-label-sm text-primary tabular-nums">Rs. 300</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
+                  <li id="dish-2" role="option" aria-selected="false" data-value="Chicken Buns" data-price="120" data-img="assets/img/chicken-buns-thumb.webp?v=a01077e1" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/chicken-buns-thumb.webp?v=a01077e1" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Chicken Buns</span><span class="text-label-sm text-primary tabular-nums">Rs. 120</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
+                  <li id="dish-3" role="option" aria-selected="false" data-value="Pizza Sandwich" data-price="250" data-img="assets/img/pizza-sandwich-thumb.webp?v=a01077e1" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/pizza-sandwich-thumb.webp?v=a01077e1" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Pizza Sandwich</span><span class="text-label-sm text-primary tabular-nums">Rs. 250</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
+                  <li id="dish-4" role="option" aria-selected="false" data-value="Lasagna" data-price="600" data-img="assets/img/lasagna-thumb.webp?v=a01077e1" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/lasagna-thumb.webp?v=a01077e1" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Lasagna</span><span class="text-label-sm text-primary tabular-nums">Rs. 600</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
+                  <li id="dish-5" role="option" aria-selected="false" data-value="Chicken Spaghetti" data-price="500" data-img="assets/img/chicken-spaghetti-thumb.webp?v=a01077e1" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/chicken-spaghetti-thumb.webp?v=a01077e1" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Chicken Spaghetti</span><span class="text-label-sm text-primary tabular-nums">Rs. 500</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
+                  <li id="dish-6" role="option" aria-selected="false" data-value="White Sauce Pasta" data-price="500" data-img="assets/img/white-sauce-pasta-thumb.webp?v=a01077e1" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/white-sauce-pasta-thumb.webp?v=a01077e1" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">White Sauce Pasta</span><span class="text-label-sm text-primary tabular-nums">Rs. 500</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
+                  <li id="dish-7" role="option" aria-selected="false" data-value="Sundae Glasses (Oreo Crunch)" data-price="250" data-img="assets/img/sundae-oreo-crunch-thumb.webp?v=a01077e1" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/sundae-oreo-crunch-thumb.webp?v=a01077e1" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Sundae Glasses (Oreo Crunch)</span><span class="text-label-sm text-primary tabular-nums">Rs. 250</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
+                  <li id="dish-8" role="option" aria-selected="false" data-value="Sundae Glasses (Chocolate Delight)" data-price="250" data-img="assets/img/sundae-chocolate-delight-thumb.webp?v=a01077e1" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/sundae-chocolate-delight-thumb.webp?v=a01077e1" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Sundae Glasses (Chocolate Delight)</span><span class="text-label-sm text-primary tabular-nums">Rs. 250</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
+                  <li id="dish-9" role="option" aria-selected="false" data-value="Sundae Glasses (Pineapple)" data-price="250" data-img="assets/img/sundae-pineapple-thumb.webp?v=a01077e1" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/sundae-pineapple-thumb.webp?v=a01077e1" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Sundae Glasses (Pineapple)</span><span class="text-label-sm text-primary tabular-nums">Rs. 250</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
+                  <li id="dish-10" role="option" aria-selected="false" data-value="Sundae Glasses (Coffee)" data-price="250" data-img="assets/img/sundae-coffee-thumb.webp?v=a01077e1" class="dish-option flex cursor-pointer select-none items-center gap-3 rounded-md p-2 pr-3 text-on-surface"><img src="assets/img/sundae-coffee-thumb.webp?v=a01077e1" width="48" height="48" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-sm object-cover"><span class="flex min-w-0 flex-1 flex-col"><span class="dish-name text-title-md leading-tight">Sundae Glasses (Coffee)</span><span class="text-label-sm text-primary tabular-nums">Rs. 250</span></span><svg class="icon dish-check text-primary" aria-hidden="true"><use href="#i-check"/></svg></li>
                   </ul>
                 </div>
               </div>
@@ -648,7 +647,7 @@
   <footer class="border-t border-outline-variant bg-surface-container-lowest pb-28 pt-10 sm:pb-10">
     <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 md:flex-row md:items-center md:justify-between md:px-8">
       <div class="flex flex-col items-start gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-4">
-        <img src="assets/img/logo-418.webp?v=84b7803c" width="418" height="282" loading="lazy" decoding="async" alt="Magic Bliss, Good Food. Good Mood." class="h-24 w-auto">
+        <img src="assets/img/logo-180.webp?v=a01077e1" srcset="assets/img/logo-180.webp?v=a01077e1 180w, assets/img/logo-418.webp?v=a01077e1 418w" sizes="143px" width="180" height="121" loading="lazy" decoding="async" alt="Magic Bliss, Good Food. Good Mood." class="h-24 w-auto">
         <span class="max-w-[14rem] text-body-md text-on-surface-variant">Sweet and savoury delights, made fresh and delivered.</span>
       </div>
       <nav class="-mx-2 flex flex-wrap gap-x-2" aria-label="Footer">
@@ -668,6 +667,6 @@
     </a>
   </div>
 
-  <script src="assets/js/main.js?v=8306d880" defer></script>
+  <script src="assets/js/main.js?v=7d0fcd15" defer></script>
 </body>
 </html>

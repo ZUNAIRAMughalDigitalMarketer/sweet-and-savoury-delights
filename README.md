@@ -1,29 +1,49 @@
 # Magic Bliss landing page
 
-Static site, ready to upload as-is: everything is in `site/`.
+Static one-page site. Everything that gets deployed is in `site/`.
 
 - `site/index.html`: the page
-- `site/assets/css/styles.css`: compiled Tailwind CSS (do not edit by hand)
-- `site/assets/js/main.js`: WhatsApp links, menu filter, sundae flavours, order builder
-- `site/assets/img/`: food photos cropped from the posters, as WebP (480px and 800px)
+- `site/assets/css/styles.css`: compiled Tailwind CSS (do not edit by hand; source is `src/input.css`)
+- `site/assets/js/main.js`: WhatsApp links, menu filter, card counters, dish picker, order list
+- `site/assets/img/`: optimized WebP images (320/480/640/800px) and thumbnails
+- `site/assets/fonts/`: self-hosted Faustina and Instrument Sans (no Google Fonts request)
+- `source-images/`: original sundae photos the WebP images were made from
+- `brand/magic-bliss-logo.png`: full logo with transparent background
+
+## Build
+
+```
+npm install      # once
+npm run build    # compiles CSS, stamps cache-busting versions, writes sitemap.xml + robots.txt
+```
+
+## Deploy on Vercel
+
+Import the GitHub repo in Vercel; `vercel.json` already sets everything
+(build command `npm run build`, output folder `site`, long caching for `/assets`).
+
+During each Vercel build, `build.sh` reads the site address Vercel provides
+(`VERCEL_PROJECT_PRODUCTION_URL`) and uses it for `sitemap.xml`, `robots.txt`,
+the canonical link and the social share image links. When a custom domain is added
+in Vercel, the next deploy picks it up automatically. To force an address, set a
+`SITE_URL` environment variable in Vercel (e.g. `https://magicbliss.pk`).
+
+After the first deploy, submit `https://<your-address>/sitemap.xml` in Google Search Console.
 
 ## Editing
 
-1. Edit `site/index.html` (or `src/input.css` for custom styles).
-2. Rebuild the CSS: `npm install` (once), then `npm run build` (or `npm run dev` to watch).
+- WhatsApp number: `WHATSAPP_NUMBER` in `main.js`, plus the `wa.me/923215598879`
+  and `tel:+923215598879` links in `index.html`.
+- Prices: each dish's price is on its menu card, in its `data-price` option in the order form,
+  and in its `data-value` name; change all three.
+- Rebuild after editing: `npm run build`.
 
-WhatsApp number: `WHATSAPP_NUMBER` in `main.js`, plus the `wa.me/923215598879`
-and `tel:+923215598879` links in `index.html`.
+## Icons and sharing
 
-To change a price, update the card, the matching `<option data-price>` in the order form,
-and the message text in `data-wa`.
+Favicons: `site/favicon.ico`, `site/favicon-32.png`, `site/assets/img/apple-touch-icon.png`,
+`icon-192.png` / `icon-512.png` (used by `site/site.webmanifest`).
 
-Icons: `site/favicon.ico`, `site/favicon-32.png`, `site/assets/img/apple-touch-icon.png`,
-`icon-192.png` / `icon-512.png` (used by `site/site.webmanifest`). Full logo: `brand/magic-bliss-logo.png`.
-
-Social sharing: `site/assets/img/og-image.jpg` (1200 × 630, designed in `preview/og-image-source.html`).
+Share image: `site/assets/img/og-image.jpg` (1200 × 630, designed in `preview/og-image-source.html`).
 `preview/index.html` shows how the link looks on WhatsApp, Facebook and X.
-Before going live, change `og:image` and `twitter:image` in `site/index.html` to full URLs
-(`https://your-domain/assets/img/og-image.jpg`) and add `<meta property="og:url" content="https://your-domain/">`.
 
 Original Stitch export and source posters: `stitch_remix_of_magic_bliss_food_website/`.
