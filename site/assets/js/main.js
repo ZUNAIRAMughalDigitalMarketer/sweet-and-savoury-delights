@@ -268,6 +268,36 @@
       trigger.focus();
     });
 
+    // After an order goes to WhatsApp, empty the list (with Undo, in case it wasn't sent).
+    // The clear waits a moment: the link must open with the order *before* render() resets it.
+    const toastBox = document.getElementById('toast-box');
+    const toastUndo = document.getElementById('toast-undo');
+    let lastSent = null;
+    let toastTimer;
+    const showToast = (on) => { if (toastBox) { toastBox.classList.toggle('hidden', !on); toastBox.classList.toggle('flex', on); } };
+    const hideToast = () => { showToast(false); lastSent = null; };
+    const orderSent = () => {
+      if (!cart.length) return;
+      const sent = cart.map((l) => ({ ...l }));
+      setTimeout(() => {
+        cart = [];
+        render();
+        lastSent = sent;
+        showToast(true);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, 10000);
+      }, 400);
+    };
+    [send, ...orderLinks].forEach((link) => link.addEventListener('click', (e) => {
+      if (e.defaultPrevented || !cart.length) return;
+      orderSent();
+    }));
+    if (toastUndo) toastUndo.addEventListener('click', () => {
+      if (lastSent) { cart = lastSent; render(); announce('Your order list is back.'); }
+      clearTimeout(toastTimer);
+      hideToast();
+    });
+
     // ---- dish picker (listbox)
     const clampQty = () => Math.min(MAX_QTY, Math.max(1, parseInt(qty.value, 10) || 1));
     const setActive = (opt) => {
