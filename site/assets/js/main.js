@@ -91,8 +91,7 @@
     const announce = (msg) => { if (status) status.textContent = msg; };
 
     const cardOrders = [...document.querySelectorAll('.card-order')];
-    const headerCta = document.getElementById('header-cta');
-    const headerText = document.getElementById('header-cta-text');
+    const orderLinks = [...document.querySelectorAll('[data-order-link]')];
 
     // Set a dish's quantity anywhere on the page; 0 removes it from the order
     const setQty = (value, n) => {
@@ -105,10 +104,34 @@
     };
     const qtyOf = (value) => (cart.find((l) => l.value === value) || { qty: 0 }).qty;
 
+    // WhatsApp formatting: *bold*, one dish per block, totals at the end
     const message = () => {
-      const lines = cart.map((l, i) => `${i + 1}. ${l.value} x ${l.qty} = ${fmt(priceOf(l.value) * l.qty)}`);
+      const items = cart.reduce((t, l) => t + l.qty, 0);
       const sum = cart.reduce((t, l) => t + priceOf(l.value) * l.qty, 0);
-      return ['Hello Magic Bliss! I would like to order:', '', ...lines, '', `Total: ${fmt(sum)}`, '', 'Please confirm the order and delivery details.'].join('\n');
+      const lines = cart.flatMap((l, i) => {
+        const price = priceOf(l.value);
+        const block = [`${i + 1}. *${l.value}*`, `   ↳ ${l.qty} × ${fmt(price)} = *${fmt(price * l.qty)}*`];
+        return i < cart.length - 1 ? [...block, ''] : block;
+      });
+      return [
+        'Assalam o Alaikum, Magic Bliss! 👋',
+        'I would like to place this order:',
+        '',
+        '🧾 *ORDER DETAILS*',
+        '',
+        ...lines,
+        '',
+        '──────────────',
+        `🛍️ *Items:* ${items}`,
+        `💰 *Total: ${fmt(sum)}*`,
+        '──────────────',
+        '',
+        '📍 *Delivery details*',
+        'Name: ',
+        'Address: ',
+        '',
+        'Please confirm my order. Thank you!',
+      ].join('\n');
     };
 
     const render = () => {
@@ -147,28 +170,18 @@
         const n = qtyOf(box.dataset.value);
         box.querySelector('.card-in-order-text').textContent = n ? `✓ ${n} in your order` : '';
       });
-      if (headerCta && headerText) {
+      // general "Order on WhatsApp" buttons (header, mobile menu, hero) send the order list once it has dishes
+      orderLinks.forEach((link) => {
+        const text = link.querySelector('.order-link-text');
         if (empty) {
-          headerText.textContent = 'Order on WhatsApp';
-          syncWa(headerCta);
-          headerCta.target = '_blank';
+          text.textContent = 'Order on WhatsApp';
+          syncWa(link);
         } else {
-          headerText.textContent = `Your order (${items}) ${fmt(sum)}`;
-          headerCta.href = '#order';
-          headerCta.removeAttribute('target');
+          text.textContent = `Send order (${items}) ${fmt(sum)}`;
+          link.href = waUrl(message());
         }
-      }
-      if (barLinkEl && barText) {
-        if (empty) {
-          barText.textContent = 'Order on WhatsApp';
-          syncWa(barLinkEl);
-          barLinkEl.target = '_blank';
-        } else {
-          barText.textContent = `View your order (${items}) ${fmt(sum)}`;
-          barLinkEl.href = '#order';
-          barLinkEl.removeAttribute('target');
-        }
-      }
+        link.target = '_blank';
+      });
       save();
     };
 

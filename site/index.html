@@ -30,7 +30,7 @@
   <link rel="preload" href="assets/fonts/faustina.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/lasagna-800.webp?v=a01077e1" imagesrcset="assets/img/lasagna-320.webp?v=a01077e1 320w, assets/img/lasagna-480.webp?v=a01077e1 480w, assets/img/lasagna-640.webp?v=a01077e1 640w, assets/img/lasagna-800.webp?v=a01077e1 800w" imagesizes="(min-width: 1024px) 380px, 58vw" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/styles.css?v=9cfe16d9">
+  <link rel="stylesheet" href="assets/css/styles.css?v=fa66f688">
 
   <script type="application/ld+json">
   {
@@ -81,8 +81,8 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <a id="header-cta" href="https://wa.me/923215598879" data-wa="Hello Magic Bliss! I would like to place an order." target="_blank" rel="noopener" class="btn btn-primary hidden px-5 sm:inline-flex">
-          <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg><span id="header-cta-text">Order on WhatsApp</span>
+        <a id="header-cta" href="https://wa.me/923215598879" data-wa="Hello Magic Bliss! I would like to place an order." data-order-link target="_blank" rel="noopener" class="btn btn-primary hidden px-5 sm:inline-flex">
+          <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg><span id="header-cta-text" class="order-link-text">Order on WhatsApp</span>
         </a>
         <button id="nav-toggle" type="button" class="btn btn-ghost relative w-11 md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
           <svg class="icon nav-open transition-[opacity,transform,filter] duration-200 ease-surface-enter" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -98,8 +98,8 @@
         <li><a href="#order" class="flex min-h-[44px] items-center rounded-md px-3 text-label-lg text-on-surface hover:bg-surface-container-high">How to order</a></li>
         <li><a href="#contact" class="flex min-h-[44px] items-center rounded-md px-3 text-label-lg text-on-surface hover:bg-surface-container-high">Contact</a></li>
       </ul>
-      <a href="https://wa.me/923215598879" data-wa="Hello Magic Bliss! I would like to place an order." target="_blank" rel="noopener" class="btn btn-primary mt-3 w-full px-5">
-        <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Order on WhatsApp</span>
+      <a id="mobile-nav-order" href="https://wa.me/923215598879" data-wa="Hello Magic Bliss! I would like to place an order." data-order-link target="_blank" rel="noopener" class="btn btn-primary mt-3 w-full px-5">
+        <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="order-link-text">Order on WhatsApp</span>
       </a>
     </nav>
   </header>
@@ -125,8 +125,8 @@
           </p>
 
           <div id="hero-cta" class="rise flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row" style="--i:3">
-            <a href="https://wa.me/923215598879" data-wa="Hello Magic Bliss! I would like to place an order." target="_blank" rel="noopener" class="btn btn-primary px-7 py-3.5">
-              <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Order on WhatsApp</span>
+            <a id="hero-order" href="https://wa.me/923215598879" data-wa="Hello Magic Bliss! I would like to place an order." data-order-link target="_blank" rel="noopener" class="btn btn-primary px-7 py-3.5">
+              <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="order-link-text">Order on WhatsApp</span>
             </a>
             <a href="#menu" class="btn btn-ghost px-7 py-3.5">
               <span>See the menu</span><svg class="icon text-primary" aria-hidden="true"><use href="#i-arrow-down"/></svg>
@@ -667,6 +667,6 @@
     </a>
   </div>
 
-  <script src="assets/js/main.js?v=9cfe16d9" defer></script>
+  <script src="assets/js/main.js?v=fa66f688" defer></script>
 </body>
 </html>
